@@ -80,8 +80,10 @@ test("search uses the URL and renders results or setup state", async ({ page }) 
 test("dark mode preserves the app and keyboard navigation", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/explore");
+  const skipLink = page.getByRole("link", { name: "Skip to content" });
+  await expect(skipLink).toBeVisible();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await expect(skipLink).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
